@@ -1,0 +1,10 @@
+{
+ "$schema":"https://schema.tauri.app/config/2",
+ "productName":"IoTGuard",
+ "version":"0.1.0",
+ "identifier":"local.iotguard.desktop",
+ "build":{"beforeDevCommand":"pnpm dev","devUrl":"http://127.0.0.1:1420","frontendDist":"../dist"},
+ "app":{"windows":[{"label":"main","title":"IoTGuard","width":1370,"height":850,"minWidth":800,"minHeight":520,"resizable":true}],
+ "security":{"csp":"default-src 'self'; connect-src 'self' ipc: http://ipc.localhost; img-src 'self' asset: data: blob:; font-src 'self' data:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; frame-src 'none'","devCsp":"default-src 'self'; connect-src 'self' ipc: http://ipc.localhost ws://127.0.0.1:1420; img-src 'self' data: blob:; font-src 'self' data:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; frame-src 'none'"}},
+ "bundle":{"active":false,"icon":["icons/icon.ico"]}
+}

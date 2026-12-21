@@ -1,0 +1,981 @@
+{
+  "run_id": "dc27fd6a801949869c90658bb5c7d47d",
+  "seed": 1729,
+  "mode": "sample",
+  "models": [
+    {
+      "id": "random_forest",
+      "version": "1.0",
+      "dataset": "IoT-23",
+      "status": "Offline Only",
+      "trained_at": "2026-12-21T14:05:01+00:00",
+      "features": [
+        "connections",
+        "orig_ip_bytes",
+        "resp_ip_bytes",
+        "orig_packets",
+        "resp_packets",
+        "failed_connections",
+        "tcp_connections",
+        "udp_connections",
+        "icmp_connections",
+        "duration_seconds"
+      ],
+      "units": [
+        "count",
+        "bytes",
+        "bytes",
+        "count",
+        "count",
+        "count",
+        "count",
+        "count",
+        "count",
+        "s"
+      ],
+      "dtype": "float64",
+      "source": "IoT-23 closed-origin 60s v1",
+      "preprocessing": {
+        "kind": "identity"
+      },
+      "missing": "reject incomplete vectors",
+      "threshold": 1.0,
+      "training_seconds": 1.3379574000136927,
+      "size_bytes": 12781,
+      "artifact": "random_forest.joblib",
+      "sha256": "4f44b5fff2368cf8cbd3928742a249a98648869a1ce44fe0e66cdf55816d865e",
+      "rss_bytes": 195108864,
+      "metrics": {
+        "accuracy": 1.0,
+        "macro_f1": 1.0,
+        "weighted_f1": 1.0,
+        "confusion_matrix": [
+          [
+            323,
+            0
+          ],
+          [
+            0,
+            1343
+          ]
+        ],
+        "n_test": 1666,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "fpr": 0.0,
+        "fnr": 0.0,
+        "roc_auc": 1.0,
+        "pr_auc": 1.0,
+        "inference_us": 55.343817548025825
+      },
+      "validation_f1": 1.0,
+      "importance": {
+        "connections": 0.1378814143602876,
+        "orig_ip_bytes": 0.1375,
+        "resp_ip_bytes": 0.0,
+        "orig_packets": 0.1625,
+        "resp_packets": 0.0,
+        "failed_connections": 0.0875,
+        "tcp_connections": 0.3625,
+        "udp_connections": 0.1,
+        "icmp_connections": 0.012118585639712399,
+        "duration_seconds": 0.0
+      },
+      "native_sha256": "c60cb17eea58bfc03df8e6cc87b1a84ded8fa59290f0a4a90012cb0a1245e666",
+      "onnx_sha256": "425fd6aeb8afa731feee660ca673e5ef62e9983de143c584c4ea45f74a326f8a",
+      "onnx_parity": {
+        "runtime": "ONNX Runtime CPU",
+        "rows": 1666,
+        "max_absolute_error": 0.0,
+        "max_relative_error": 0.0,
+        "decision_mismatches": 0
+      }
+    },
+    {
+      "id": "xgboost",
+      "version": "1.0",
+      "dataset": "IoT-23",
+      "status": "Offline Only",
+      "trained_at": "2026-12-21T14:05:02+00:00",
+      "features": [
+        "connections",
+        "orig_ip_bytes",
+        "resp_ip_bytes",
+        "orig_packets",
+        "resp_packets",
+        "failed_connections",
+        "tcp_connections",
+        "udp_connections",
+        "icmp_connections",
+        "duration_seconds"
+      ],
+      "units": [
+        "count",
+        "bytes",
+        "bytes",
+        "count",
+        "count",
+        "count",
+        "count",
+        "count",
+        "count",
+        "s"
+      ],
+      "dtype": "float64",
+      "source": "IoT-23 closed-origin 60s v1",
+      "preprocessing": {
+        "kind": "identity"
+      },
+      "missing": "reject incomplete vectors",
+      "threshold": 0.9981435537338257,
+      "training_seconds": 0.5719594999682158,
+      "size_bytes": 54024,
+      "artifact": "xgboost.ubj",
+      "sha256": "8156c162ebe575ef232ae11d89f2ea59a91a99b35b242f45920ef871906bc095",
+      "rss_bytes": 197505024,
+      "metrics": {
+        "accuracy": 1.0,
+        "macro_f1": 1.0,
+        "weighted_f1": 1.0,
+        "confusion_matrix": [
+          [
+            323,
+            0
+          ],
+          [
+            0,
+            1343
+          ]
+        ],
+        "n_test": 1666,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "fpr": 0.0,
+        "fnr": 0.0,
+        "roc_auc": 1.0,
+        "pr_auc": 1.0,
+        "inference_us": 3.852100858670555
+      },
+      "validation_f1": 1.0,
+      "importance": {
+        "connections": 1.0,
+        "orig_ip_bytes": 0.0,
+        "resp_ip_bytes": 0.0,
+        "orig_packets": 0.0,
+        "resp_packets": 0.0,
+        "failed_connections": 0.0,
+        "tcp_connections": 0.0,
+        "udp_connections": 0.0,
+        "icmp_connections": 0.0,
+        "duration_seconds": 0.0
+      }
+    },
+    {
+      "id": "isolation_forest",
+      "version": "1.0",
+      "dataset": "IoT-23",
+      "status": "Offline Only",
+      "trained_at": "2026-12-21T14:05:03+00:00",
+      "features": [
+        "connections",
+        "orig_ip_bytes",
+        "resp_ip_bytes",
+        "orig_packets",
+        "resp_packets",
+        "failed_connections",
+        "tcp_connections",
+        "udp_connections",
+        "icmp_connections",
+        "duration_seconds"
+      ],
+      "units": [
+        "count",
+        "bytes",
+        "bytes",
+        "count",
+        "count",
+        "count",
+        "count",
+        "count",
+        "count",
+        "s"
+      ],
+      "dtype": "float64",
+      "source": "IoT-23 closed-origin 60s v1",
+      "preprocessing": {
+        "kind": "identity"
+      },
+      "missing": "reject incomplete vectors",
+      "threshold": 0.8443143181559974,
+      "training_seconds": 0.5817381999804638,
+      "size_bytes": 81557,
+      "artifact": "isolation_forest.joblib",
+      "sha256": "7dda2ce625345f3e40225e410b246c46635e4f61a962f67ad007743e17448e3e",
+      "rss_bytes": 198017024,
+      "metrics": {
+        "accuracy": 0.9993997599039616,
+        "macro_f1": 0.9990409827336597,
+        "weighted_f1": 0.9994001119914693,
+        "confusion_matrix": [
+          [
+            323,
+            0
+          ],
+          [
+            1,
+            1342
+          ]
+        ],
+        "n_test": 1666,
+        "precision": 1.0,
+        "recall": 0.9992553983618764,
+        "f1": 0.9996275605214152,
+        "fpr": 0.0,
+        "fnr": 0.0007446016381236039,
+        "roc_auc": 1.0,
+        "pr_auc": 1.0,
+        "inference_us": 26.41494597346351
+      },
+      "validation_f1": 0.9996278377372534,
+      "importance": {}
+    },
+    {
+      "id": "autoencoder",
+      "version": "1.0",
+      "dataset": "IoT-23",
+      "status": "Offline Only",
+      "trained_at": "2026-12-21T14:05:19+00:00",
+      "features": [
+        "connections",
+        "orig_ip_bytes",
+        "resp_ip_bytes",
+        "orig_packets",
+        "resp_packets",
+        "failed_connections",
+        "tcp_connections",
+        "udp_connections",
+        "icmp_connections",
+        "duration_seconds"
+      ],
+      "units": [
+        "count",
+        "bytes",
+        "bytes",
+        "count",
+        "count",
+        "count",
+        "count",
+        "count",
+        "count",
+        "s"
+      ],
+      "dtype": "float64",
+      "source": "IoT-23 closed-origin 60s v1",
+      "preprocessing": {
+        "kind": "standardize",
+        "mean": [
+          1.0009312143034517,
+          84.40706481251551,
+          1.7672585050906382,
+          1.2174074993791906,
+          0.036193195927489444,
+          0.01291283834119692,
+          0.014526943133846535,
+          0.0006828904891979141,
+          0.9857213806804073,
+          1.090581352619816
+        ],
+        "scale": [
+          0.036094776142169945,
+          88.96702118737387,
+          43.03095891493602,
+          1.2339015240362485,
+          0.886881860363722,
+          0.11507712446736845,
+          0.12816654586197487,
+          0.02612324921937924,
+          0.11915914676198316,
+          8.247046946928638
+        ]
+      },
+      "missing": "reject incomplete vectors",
+      "threshold": 497474.60593182856,
+      "training_seconds": 16.655761000001803,
+      "size_bytes": 12666,
+      "artifact": "autoencoder.json",
+      "sha256": "1d9ca841180c1a8321489f100d8ddc4ae633a9be4fd953923d9f411d9702b18e",
+      "rss_bytes": 199532544,
+      "metrics": {
+        "accuracy": 0.996998799519808,
+        "macro_f1": 0.9952272663466127,
+        "weighted_f1": 0.997007526284208,
+        "confusion_matrix": [
+          [
+            323,
+            0
+          ],
+          [
+            5,
+            1338
+          ]
+        ],
+        "n_test": 1666,
+        "precision": 1.0,
+        "recall": 0.996276991809382,
+        "f1": 0.9981350242446848,
+        "fpr": 0.0,
+        "fnr": 0.0037230081906180195,
+        "roc_auc": 1.0,
+        "pr_auc": 1.0,
+        "inference_us": 2.0884753957878246
+      },
+      "validation_f1": 1.0,
+      "importance": {
+        "connections": 0.2705486250801401,
+        "orig_ip_bytes": 9.648226312622274e-05,
+        "resp_ip_bytes": 0.00010344373911207602,
+        "orig_packets": 0.10982949063132771,
+        "resp_packets": 0.008753330798465336,
+        "failed_connections": 0.005452998625396553,
+        "tcp_connections": 0.0022233024239786026,
+        "udp_connections": 0.41108823773833936,
+        "icmp_connections": 0.018737182507166765,
+        "duration_seconds": 0.17316690619294725
+      },
+      "iterations": 119,
+      "iteration_limit": 300,
+      "onnx_sha256": "e7ad76b920ab90dd8a250d16048da31045bde416708f3bc1f310673327206ca1",
+      "onnx_parity": {
+        "runtime": "ONNX Runtime CPU",
+        "rows": 1666,
+        "max_absolute_error": 2.3283064365386963e-10,
+        "max_relative_error": 4.505762437726931e-16,
+        "decision_mismatches": 0
+      }
+    },
+    {
+      "id": "nbaiot_random_forest",
+      "version": "1.0",
+      "dataset": "N-BaIoT",
+      "status": "Offline Only",
+      "trained_at": "2026-12-21T14:05:25+00:00",
+      "features": [
+        "H_L1_weight",
+        "H_L1_mean",
+        "HH_L1_weight",
+        "HH_L1_mean",
+        "HpHp_L1_weight",
+        "HpHp_L1_mean",
+        "H_L0.1_weight",
+        "H_L0.1_mean",
+        "HH_L0.1_weight",
+        "HH_L0.1_mean",
+        "HpHp_L0.1_weight",
+        "HpHp_L0.1_mean"
+      ],
+      "units": [
+        "decayed count",
+        "bytes",
+        "decayed count",
+        "bytes",
+        "decayed count",
+        "bytes",
+        "decayed count",
+        "bytes",
+        "decayed count",
+        "bytes",
+        "decayed count",
+        "bytes"
+      ],
+      "dtype": "float64",
+      "source": "N-BaIoT damped statistics v1",
+      "preprocessing": {
+        "kind": "identity"
+      },
+      "missing": "reject incomplete vectors",
+      "threshold": 0.31199414091655475,
+      "training_seconds": 4.2592499000020325,
+      "size_bytes": 28460,
+      "artifact": "nbaiot_random_forest.joblib",
+      "sha256": "790c5d6642ea5b2b27cdcfb5bbbf92bc35244df8f6218d3b01994af067411348",
+      "rss_bytes": 227020800,
+      "metrics": {
+        "accuracy": 0.9994884387149581,
+        "macro_f1": 0.9994881746668516,
+        "weighted_f1": 0.9994884434725816,
+        "confusion_matrix": [
+          [
+            9547,
+            1
+          ],
+          [
+            9,
+            9991
+          ]
+        ],
+        "n_test": 19548,
+        "precision": 0.9998999199359487,
+        "recall": 0.9991,
+        "f1": 0.999499799919968,
+        "fpr": 0.00010473397570171764,
+        "fnr": 0.0009,
+        "roc_auc": 0.9997459939254294,
+        "pr_auc": 0.9996903675615112,
+        "inference_us": 5.073414159092937
+      },
+      "validation_f1": 0.999750012499375,
+      "importance": {
+        "H_L1_weight": 0.1888375984742136,
+        "H_L1_mean": 0.27431594165943235,
+        "HH_L1_weight": 4.012828782885697e-06,
+        "HH_L1_mean": 0.034210867726273374,
+        "HpHp_L1_weight": 2.5426903433362077e-06,
+        "HpHp_L1_mean": 0.017422742770491658,
+        "H_L0.1_weight": 0.11195247481749548,
+        "H_L0.1_mean": 0.2358178956093664,
+        "HH_L0.1_weight": 0.006792599499415168,
+        "HH_L0.1_mean": 0.027737813371698998,
+        "HpHp_L0.1_weight": 0.09137242573294442,
+        "HpHp_L0.1_mean": 0.011533084819542277
+      }
+    },
+    {
+      "id": "nbaiot_xgboost",
+      "version": "1.0",
+      "dataset": "N-BaIoT",
+      "status": "Offline Only",
+      "trained_at": "2026-12-21T14:05:26+00:00",
+      "features": [
+        "H_L1_weight",
+        "H_L1_mean",
+        "HH_L1_weight",
+        "HH_L1_mean",
+        "HpHp_L1_weight",
+        "HpHp_L1_mean",
+        "H_L0.1_weight",
+        "H_L0.1_mean",
+        "HH_L0.1_weight",
+        "HH_L0.1_mean",
+        "HpHp_L0.1_weight",
+        "HpHp_L0.1_mean"
+      ],
+      "units": [
+        "decayed count",
+        "bytes",
+        "decayed count",
+        "bytes",
+        "decayed count",
+        "bytes",
+        "decayed count",
+        "bytes",
+        "decayed count",
+        "bytes",
+        "decayed count",
+        "bytes"
+      ],
+      "dtype": "float64",
+      "source": "N-BaIoT damped statistics v1",
+      "preprocessing": {
+        "kind": "identity"
+      },
+      "missing": "reject incomplete vectors",
+      "threshold": 0.9030468463897705,
+      "training_seconds": 0.8289130000048317,
+      "size_bytes": 72828,
+      "artifact": "nbaiot_xgboost.ubj",
+      "sha256": "ec3f766a05608f5122e9fa2ea50e28212de1a7a8261c0b39925ec852ad0dc99f",
+      "rss_bytes": 227725312,
+      "metrics": {
+        "accuracy": 0.655463474524248,
+        "macro_f1": 0.6157698355440141,
+        "weighted_f1": 0.6129142689645034,
+        "confusion_matrix": [
+          [
+            9548,
+            0
+          ],
+          [
+            6735,
+            3265
+          ]
+        ],
+        "n_test": 19548,
+        "precision": 1.0,
+        "recall": 0.3265,
+        "f1": 0.49227289860535245,
+        "fpr": 0.0,
+        "fnr": 0.6735,
+        "roc_auc": 0.9995724602010891,
+        "pr_auc": 0.9995915208790807,
+        "inference_us": 1.4826683020735656
+      },
+      "validation_f1": 0.9992494370778083,
+      "importance": {
+        "H_L1_weight": 0.0006004681927151978,
+        "H_L1_mean": 0.6585431694984436,
+        "HH_L1_weight": 5.686177973984741e-05,
+        "HH_L1_mean": 0.00010047739488072693,
+        "HpHp_L1_weight": 7.555121555924416e-05,
+        "HpHp_L1_mean": 1.0996531273121946e-05,
+        "H_L0.1_weight": 0.2069583535194397,
+        "H_L0.1_mean": 0.13249991834163666,
+        "HH_L0.1_weight": 0.00022982760856393725,
+        "HH_L0.1_mean": 0.00043221344822086394,
+        "HpHp_L0.1_weight": 0.00028219097293913364,
+        "HpHp_L0.1_mean": 0.00020982192654628307
+      }
+    },
+    {
+      "id": "nbaiot_isolation_forest",
+      "version": "1.0",
+      "dataset": "N-BaIoT",
+      "status": "Offline Only",
+      "trained_at": "2026-12-21T14:05:27+00:00",
+      "features": [
+        "H_L1_weight",
+        "H_L1_mean",
+        "HH_L1_weight",
+        "HH_L1_mean",
+        "HpHp_L1_weight",
+        "HpHp_L1_mean",
+        "H_L0.1_weight",
+        "H_L0.1_mean",
+        "HH_L0.1_weight",
+        "HH_L0.1_mean",
+        "HpHp_L0.1_weight",
+        "HpHp_L0.1_mean"
+      ],
+      "units": [
+        "decayed count",
+        "bytes",
+        "decayed count",
+        "bytes",
+        "decayed count",
+        "bytes",
+        "decayed count",
+        "bytes",
+        "decayed count",
+        "bytes",
+        "decayed count",
+        "bytes"
+      ],
+      "dtype": "float64",
+      "source": "N-BaIoT damped statistics v1",
+      "preprocessing": {
+        "kind": "identity"
+      },
+      "missing": "reject incomplete vectors",
+      "threshold": 0.687586345124064,
+      "training_seconds": 0.7524335999623872,
+      "size_bytes": 215427,
+      "artifact": "nbaiot_isolation_forest.joblib",
+      "sha256": "f79c01268ccc1423c4062292f2fb47146d614801d8600834cda3e1b5914d76ec",
+      "rss_bytes": 227794944,
+      "metrics": {
+        "accuracy": 0.8727747084100675,
+        "macro_f1": 0.8716386700244214,
+        "weighted_f1": 0.8713594479742244,
+        "confusion_matrix": [
+          [
+            9450,
+            98
+          ],
+          [
+            2389,
+            7611
+          ]
+        ],
+        "n_test": 19548,
+        "precision": 0.9872875859385134,
+        "recall": 0.7611,
+        "f1": 0.8595629341013045,
+        "fpr": 0.010263929618768328,
+        "fnr": 0.2389,
+        "roc_auc": 0.9963978215333054,
+        "pr_auc": 0.9962220312470346,
+        "inference_us": 7.918247389466108
+      },
+      "validation_f1": 0.9943739108787653,
+      "importance": {}
+    },
+    {
+      "id": "nbaiot_autoencoder",
+      "version": "1.0",
+      "dataset": "N-BaIoT",
+      "status": "Offline Only",
+      "trained_at": "2026-12-21T14:06:03+00:00",
+      "features": [
+        "H_L1_weight",
+        "H_L1_mean",
+        "HH_L1_weight",
+        "HH_L1_mean",
+        "HpHp_L1_weight",
+        "HpHp_L1_mean",
+        "H_L0.1_weight",
+        "H_L0.1_mean",
+        "HH_L0.1_weight",
+        "HH_L0.1_mean",
+        "HpHp_L0.1_weight",
+        "HpHp_L0.1_mean"
+      ],
+      "units": [
+        "decayed count",
+        "bytes",
+        "decayed count",
+        "bytes",
+        "decayed count",
+        "bytes",
+        "decayed count",
+        "bytes",
+        "decayed count",
+        "bytes",
+        "decayed count",
+        "bytes"
+      ],
+      "dtype": "float64",
+      "source": "N-BaIoT damped statistics v1",
+      "preprocessing": {
+        "kind": "standardize",
+        "mean": [
+          2.4191106783298637,
+          92.82352099713611,
+          1.0400797237962012,
+          92.47142271904983,
+          1.0225353867042526,
+          92.3579087651515,
+          4.287047862467524,
+          94.03725195822392,
+          1.3758337799053866,
+          93.33201673837931,
+          1.1533779302503084,
+          92.35792215591833
+        ],
+        "scale": [
+          1.4979918199222555,
+          15.609936111814234,
+          0.18624124928069793,
+          17.228536625433325,
+          0.1625652056221186,
+          17.74054855027524,
+          1.624907709321997,
+          6.93614052889383,
+          0.4964544296825001,
+          13.503748759490692,
+          0.23780769261829304,
+          17.724544262643445
+        ]
+      },
+      "missing": "reject incomplete vectors",
+      "threshold": 87857.21254320304,
+      "training_seconds": 35.037368099961895,
+      "size_bytes": 15091,
+      "artifact": "nbaiot_autoencoder.json",
+      "sha256": "24e28beefd815d01bd56860130cd4cb7d19fec35e5d6af4a7eefcb628842e17e",
+      "rss_bytes": 239464448,
+      "metrics": {
+        "accuracy": 0.9995395948434622,
+        "macro_f1": 0.9995393582699758,
+        "weighted_f1": 0.9995395996496956,
+        "confusion_matrix": [
+          [
+            9548,
+            0
+          ],
+          [
+            9,
+            9991
+          ]
+        ],
+        "n_test": 19548,
+        "precision": 1.0,
+        "recall": 0.9991,
+        "f1": 0.999549797408834,
+        "fpr": 0.0,
+        "fnr": 0.0009,
+        "roc_auc": 0.9999974863845832,
+        "pr_auc": 0.9999976380692991,
+        "inference_us": 3.122160834755199
+      },
+      "validation_f1": 0.9993996397838704,
+      "importance": {
+        "H_L1_weight": 0.02144654106492517,
+        "H_L1_mean": 0.002374133999312092,
+        "HH_L1_weight": 0.007361914463011281,
+        "HH_L1_mean": 4.186163261273149e-05,
+        "HpHp_L1_weight": 0.05664136069433918,
+        "HpHp_L1_mean": 1.0786370301101043e-05,
+        "H_L0.1_weight": 0.18005818427452017,
+        "H_L0.1_mean": 0.03589969542507255,
+        "HH_L0.1_weight": 0.6419036852355191,
+        "HH_L0.1_mean": 0.00015381613614240958,
+        "HpHp_L0.1_weight": 0.05409708035686842,
+        "HpHp_L0.1_mean": 1.0940347375683762e-05
+      },
+      "iterations": 142,
+      "iteration_limit": 300
+    },
+    {
+      "id": "device_classifier",
+      "version": "1.0",
+      "dataset": "UNSW IoT Traffic Traces",
+      "status": "Offline Only",
+      "trained_at": "2026-12-21T14:06:05+00:00",
+      "features": [
+        "packets",
+        "bytes",
+        "tcp",
+        "udp",
+        "dns",
+        "ntp",
+        "https",
+        "small",
+        "large"
+      ],
+      "units": [
+        "count",
+        "bytes",
+        "count",
+        "count",
+        "count",
+        "count",
+        "count",
+        "count",
+        "count"
+      ],
+      "dtype": "float64",
+      "source": "UNSW origin packet 300s v1",
+      "preprocessing": {
+        "kind": "identity",
+        "classes": [
+          "Camera",
+          "Mobile Device",
+          "Sensor",
+          "Smart Plug",
+          "Smart Speaker",
+          "Unknown"
+        ]
+      },
+      "missing": "reject incomplete vectors",
+      "threshold": 0.65,
+      "training_seconds": 1.500607600028161,
+      "size_bytes": 486703,
+      "artifact": "device_classifier.joblib",
+      "sha256": "d7051875617325755ec8cad35fdd9bd88b350f77b3b45b7ab7657518c6093f79",
+      "rss_bytes": 230920192,
+      "metrics": {
+        "accuracy": 0.9107481959741739,
+        "macro_f1": 0.7573721371271569,
+        "weighted_f1": 0.9457380824949743,
+        "confusion_matrix": [
+          [
+            1423,
+            0,
+            0,
+            0,
+            0,
+            17
+          ],
+          [
+            0,
+            76,
+            0,
+            0,
+            3,
+            10
+          ],
+          [
+            0,
+            0,
+            302,
+            0,
+            0,
+            188
+          ],
+          [
+            0,
+            0,
+            0,
+            30,
+            0,
+            8
+          ],
+          [
+            0,
+            1,
+            0,
+            0,
+            567,
+            8
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "n_test": 2633,
+        "precision": 0.9984096380162505,
+        "recall": 0.9107481959741739,
+        "f1": 0.9457380824949743,
+        "coverage": 0.9122673756171668,
+        "classes": [
+          "Camera",
+          "Mobile Device",
+          "Sensor",
+          "Smart Plug",
+          "Smart Speaker",
+          "Unknown"
+        ],
+        "inference_us": 39.35146221393727
+      },
+      "validation_f1": 0.9809646218956561,
+      "importance": {
+        "packets": 0.08710769240607742,
+        "bytes": 0.1569026371897851,
+        "tcp": 0.07658720390568063,
+        "udp": 0.15204503879431533,
+        "dns": 0.0326926616487979,
+        "ntp": 0.07144529831840263,
+        "https": 0.15678942021615055,
+        "small": 0.10400184342883745,
+        "large": 0.16242820409195302
+      }
+    }
+  ],
+  "baselines": [
+    {
+      "id": "rule_failed_ge_10",
+      "dataset": "IoT-23",
+      "threshold": 0.5,
+      "metrics": {
+        "accuracy": 1.0,
+        "macro_f1": 1.0,
+        "weighted_f1": 1.0,
+        "confusion_matrix": [
+          [
+            323,
+            0
+          ],
+          [
+            0,
+            1343
+          ]
+        ],
+        "n_test": 1666,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "fpr": 0.0,
+        "fnr": 0.0,
+        "roc_auc": 1.0,
+        "pr_auc": 1.0
+      }
+    },
+    {
+      "id": "hybrid",
+      "dataset": "IoT-23",
+      "threshold": 1.0,
+      "metrics": {
+        "accuracy": 1.0,
+        "macro_f1": 1.0,
+        "weighted_f1": 1.0,
+        "confusion_matrix": [
+          [
+            323,
+            0
+          ],
+          [
+            0,
+            1343
+          ]
+        ],
+        "n_test": 1666,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "fpr": 0.0,
+        "fnr": 0.0,
+        "roc_auc": 1.0,
+        "pr_auc": 1.0
+      }
+    }
+  ],
+  "datasets": {
+    "iot23": {
+      "created_at": "2026-12-21T13:56:21+00:00",
+      "mode": "sample",
+      "sha256": "373de55ffbb7f55aee6c9b3f3d1450cb3d9fe53249feefe40f135307975674a8",
+      "counts": {
+        "test/0": 323,
+        "test/1": 1343,
+        "train/0": 16108,
+        "train/1": 4029,
+        "validation/0": 1241,
+        "validation/1": 1343
+      },
+      "n_used": [
+        20137,
+        2584,
+        1666
+      ],
+      "repeated_test_vectors": 184
+    },
+    "nbaiot": {
+      "created_at": "2026-12-21T13:57:34+00:00",
+      "mode": "sample",
+      "sha256": "3ef590507aadcae52d12937b4cd7d5c6fe798ebeafec5c0f6792c70b7a68c103",
+      "counts": {
+        "test/0": 9548,
+        "test/1": 10000,
+        "train/0": 29500,
+        "train/1": 30000,
+        "validation/0": 9500,
+        "validation/1": 10000
+      },
+      "n_used": [
+        59500,
+        19500,
+        19548
+      ],
+      "repeated_test_vectors": 3051
+    },
+    "unsw": {
+      "created_at": "2026-12-21T13:57:06+00:00",
+      "mode": "sample",
+      "sha256": "97f63982fd97b4ee596a28214880b4e1c1b6c71e78718f79dd3a3e72ccdd609e",
+      "counts": {
+        "test/Camera": 1440,
+        "test/Mobile Device": 89,
+        "test/Sensor": 490,
+        "test/Smart Plug": 38,
+        "test/Smart Speaker": 576,
+        "train/Camera": 4319,
+        "train/Computer": 39,
+        "train/Mobile Device": 310,
+        "train/Sensor": 1473,
+        "train/Smart Plug": 973,
+        "train/Smart Speaker": 1728,
+        "validation/Camera": 1440,
+        "validation/Mobile Device": 74,
+        "validation/Sensor": 493,
+        "validation/Smart Plug": 261,
+        "validation/Smart Speaker": 576
+      },
+      "n_used": [
+        8842,
+        2844,
+        2633
+      ],
+      "repeated_test_vectors": 1689
+    }
+  },
+  "device": "cpu",
+  "started_at": "2026-12-21T14:04:59+00:00",
+  "selected": "random_forest",
+  "finished_at": "2026-12-21T14:06:05+00:00"
+}

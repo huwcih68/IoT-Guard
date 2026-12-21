@@ -1,0 +1,12 @@
+* text=auto
+*.sql text eol=lf
+*.sh text eol=lf
+*.png binary
+*.ico binary
+*.ttf binary
+*.pcap binary
+*.pcapng binary
+*.onnx binary
+*.ubj binary
+# Explicitly preserve bytes used by the model registry and offline activation checks.
+ml/models/*.json -text
