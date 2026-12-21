@@ -1,0 +1,82 @@
+[
+  {
+    "file": "16-09-23.csv.zip",
+    "url": "https://iotanalytics.unsw.edu.au/iottestbed/csv/16-09-23.csv.zip",
+    "license": "MIT-0",
+    "downloaded_at": "2026-12-21T13:51:40+00:00",
+    "bytes": 4780393,
+    "sha256": "8d5ca8ab6fa28de0d4b4d1968f0c76a26bd24af69f733d20da1a1ab09d25c9e3",
+    "publisher_md5": null,
+    "prefix_bytes": null
+  },
+  {
+    "file": "16-09-24.csv.zip",
+    "url": "https://iotanalytics.unsw.edu.au/iottestbed/csv/16-09-24.csv.zip",
+    "license": "MIT-0",
+    "downloaded_at": "2026-12-21T13:51:41+00:00",
+    "bytes": 3921558,
+    "sha256": "5a07a7e54df9fa55e158c82864b945dd9682134525ba6ea4043371ad0f190460",
+    "publisher_md5": null,
+    "prefix_bytes": null
+  },
+  {
+    "file": "16-09-25.csv.zip",
+    "url": "https://iotanalytics.unsw.edu.au/iottestbed/csv/16-09-25.csv.zip",
+    "license": "MIT-0",
+    "downloaded_at": "2026-12-21T13:51:42+00:00",
+    "bytes": 2780335,
+    "sha256": "8216320302a0825d52e40e2a094030450bfe55d4cee2173e53a178c30ae27671",
+    "publisher_md5": null,
+    "prefix_bytes": null
+  },
+  {
+    "file": "16-09-26.csv.zip",
+    "url": "https://iotanalytics.unsw.edu.au/iottestbed/csv/16-09-26.csv.zip",
+    "license": "MIT-0",
+    "downloaded_at": "2026-12-21T13:51:43+00:00",
+    "bytes": 3015792,
+    "sha256": "2dc88e854661ccecc107b17e68e5ebcb4c1fce46fb7390a9a2bc76367794e0d4",
+    "publisher_md5": null,
+    "prefix_bytes": null
+  },
+  {
+    "file": "16-09-27.csv.zip",
+    "url": "https://iotanalytics.unsw.edu.au/iottestbed/csv/16-09-27.csv.zip",
+    "license": "MIT-0",
+    "downloaded_at": "2026-12-21T13:51:43+00:00",
+    "bytes": 2779831,
+    "sha256": "0fca46bf5019662d6c034428389ff78e6af01b43d3b70554a7c4b2eb5802ce84",
+    "publisher_md5": null,
+    "prefix_bytes": null
+  },
+  {
+    "file": "devices.txt",
+    "url": "https://iotanalytics.unsw.edu.au/resources/List_Of_Devices.txt",
+    "license": "MIT-0",
+    "downloaded_at": "2026-12-21T13:51:39+00:00",
+    "bytes": 1531,
+    "sha256": "9f2e666a042defd3c2386e23227bf31bd67545f32456c12df1f929f2da2c57e0",
+    "publisher_md5": null,
+    "prefix_bytes": null
+  },
+  {
+    "file": "iot23.prefix.gz",
+    "url": "https://zenodo.org/api/records/4743746/files/iot_23_datasets_full.tar.gz/content",
+    "license": "CC-BY-4.0",
+    "downloaded_at": "2026-12-21T13:51:37+00:00",
+    "bytes": 50331648,
+    "sha256": "bbf2a47d05ad0d4415ea5c95893f90940e2354e75905b5a8bcd4185bb853d576",
+    "publisher_md5": null,
+    "prefix_bytes": 50331648
+  },
+  {
+    "file": "nbaiot.prefix",
+    "url": "https://archive.ics.uci.edu/static/public/442/detection+of+iot+botnet+attacks+n+baiot.zip",
+    "license": "CC-BY-4.0",
+    "downloaded_at": "2026-12-21T13:51:58+00:00",
+    "bytes": 220200960,
+    "sha256": "045aae920f9b576e69568a48c99fd0be54071f9c6dfe8ceeb6d7ab896bcabf15",
+    "publisher_md5": null,
+    "prefix_bytes": 220200960
+  }
+]
