@@ -26,3 +26,4 @@ pnpm.cmd tauri dev
 ```
 
 Chọn **Khám phá dữ liệu mẫu** (Explore demo data) để dùng thử. Nếu muốn đọc tệp PCAP hoặc PCAPNG, hãy cài Wireshark kèm TShark. Để bắt gói trực tiếp, bạn cần thêm Npcap.
+Haha, Camera
