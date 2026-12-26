@@ -1,0 +1,2 @@
+ts,src,dst,sport,dport,proto,bytes,mac,dst_mac,domain,qtype,rcode
+1767225600000,192.168.10.21,192.0.2.53,53001,53,udp,83,02:00:00:00:00:15,,time.test,A,

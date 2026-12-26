@@ -1,0 +1,1 @@
+{"resolver-lab.pcap":{"source":"test fixture","expected_packets":480,"expected_devices":3,"expected_rules":["IOT-001","IOT-017"],"dns_failure_device":"192.168.10.21","reason":"Every DNS query for motion.test receives NXDOMAIN. This is a resolver anomaly, not proof of compromise."}}

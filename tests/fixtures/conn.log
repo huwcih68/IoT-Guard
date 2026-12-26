@@ -1,0 +1,1 @@
+{"ts": 1767225600, "id.orig_h": "192.168.10.21", "id.resp_h": "192.0.2.53", "id.orig_p": 52514, "id.resp_p": 53, "proto": "udp", "orig_bytes": 83, "resp_bytes": 120, "duration": 0.12, "orig_pkts": 1, "resp_pkts": 1, "conn_state": "SF"}
