@@ -28,3 +28,16 @@ __pycache__/
 *.joblib
 *.pyc
 *.tmp
+
+/CHANGELOG.md
+/PROJECT_STATUS.md
+/ROADMAP.md
+/docs/
+/image/
+/components.json
+/start.cmd
+/ml/reports/
+/ml/models/*.onnx
+/ml/models/*.ubj
+/ml/models/holdout_scores.json
+/ml/models/nbaiot_autoencoder.json
