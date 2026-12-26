@@ -1,7 +1,7 @@
 import { lazy, Suspense, useLayoutEffect, type ReactNode } from 'react'
 import { Routes, Route, Navigate, useLocation } from 'react-router-dom'
 import { MotionConfig, motion } from 'motion/react'
-import { useT, useUI } from '@/stores/ui'
+import { useAppearance, useT } from '@/stores/ui'
 import { useWorkspace } from '@/services/workspace'
 import { Shell } from '@/components/layout/Shell'
 import { sections } from '@/components/layout/navigation'
@@ -53,7 +53,7 @@ function Loading() {
   )
 }
 export function App() {
-  const prefs = useUI(),
+  const prefs = useAppearance(),
     t = useT(),
     { pathname } = useLocation()
   const { loading, error, retry, session, busy, data } = useWorkspace()

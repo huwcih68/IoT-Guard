@@ -1,0 +1,8 @@
+.training-*/
+.ruff_cache/
+.mpl/
+.uv-cache/
+.pytest_cache/
+.venv/
+*.log
+__pycache__/

@@ -1,10 +1,10 @@
-import { useEffect, useState, type ReactNode } from 'react'
+import { memo, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom'
 import {
   Bell,
   ChevronRight,
   Database,
-  PanelLeft,
+  ChevronLeft,
   Search,
   Sun,
   Moon,
@@ -20,6 +20,8 @@ import { active } from '@/lib/utils'
 import { Button } from '@/components/ui/button'
 import { Modal, Badge } from '@/components/ui/shared'
 import { sections } from './navigation'
+import '@/styles/sidebar.css'
+
 export function Mark() {
   return (
     <svg width="30" height="34" viewBox="0 0 30 34" fill="none" aria-hidden className="mark">
@@ -91,6 +93,66 @@ function Palette({ close }: { close: () => void }) {
     </Modal>
   )
 }
+
+const Navigation = memo(function Navigation({ unresolved }: { unresolved: number }) {
+  const t = useT()
+  const { pathname } = useLocation()
+  const list = useRef<HTMLElement>(null)
+  const indicator = useRef<HTMLDivElement>(null)
+
+  useLayoutEffect(() => {
+    const nav = list.current!
+    const current = nav.querySelector<HTMLElement>('[aria-current="page"]')
+    if (!current) return
+    const marker = indicator.current!
+    const rows = marker.parentElement!
+    const align = () => {
+      const y = current.getBoundingClientRect().top - rows.getBoundingClientRect().top
+      marker.style.transform = `translateY(${y}px)`
+      current.scrollIntoView({ block: 'nearest', inline: 'nearest' })
+    }
+    align()
+    // Font size and viewport height can change the row spacing independently.
+    let viewportHeight = nav.clientHeight
+    let listHeight = rows.clientHeight
+    const observer = new ResizeObserver(() => {
+      if (viewportHeight === nav.clientHeight && listHeight === rows.clientHeight) return
+      viewportHeight = nav.clientHeight
+      listHeight = rows.clientHeight
+      align()
+    })
+    observer.observe(rows)
+    observer.observe(nav)
+    return () => observer.disconnect()
+  }, [pathname])
+
+  return (
+    <nav id="sidebar-nav" aria-label={t('Main navigation', 'Điều hướng chính')} ref={list}>
+      <div className="nav-list">
+        <div className="nav-indicator" ref={indicator} aria-hidden />
+        {sections.map((section) => (
+          <div className="nav-section" key={section.en} role="group" aria-label={t(section.en, section.vi)}>
+            <div className="section-title" aria-hidden>
+              <span className="sidebar-label">{t(section.en, section.vi)}</span>
+            </div>
+            {section.items.map(([path, en, vi, Icon]) => {
+              const label = t(en, vi)
+              const count = path === '/alerts' ? unresolved : 0
+              return (
+                <NavLink key={path} to={path} end aria-label={count ? `${label} (${count})` : label}>
+                  <Icon aria-hidden />
+                  <span className="sidebar-label">{label}</span>
+                  {count > 0 && <b>{count}</b>}
+                </NavLink>
+              )
+            })}
+          </div>
+        ))}
+      </div>
+    </nav>
+  )
+})
+
 export function Shell({ children }: { children: ReactNode }) {
   const ui = useUI(),
     t = useT(),
@@ -100,6 +162,21 @@ export function Shell({ children }: { children: ReactNode }) {
   const group = sections.find((s) => s.items.some((i) => i[0] === pathname)) ?? sections[0],
     page = group.items.find((i) => i[0] === pathname) ?? group.items[0]
   const unresolved = data.alerts.filter(active).length
+  const [narrow, setNarrow] = useState(() => matchMedia('(max-width: 960px)').matches)
+  const [drawerOpen, setDrawerOpen] = useState(false)
+  const collapsed = narrow ? !drawerOpen : ui.collapsed
+  const toggleLabel = collapsed
+    ? t('Expand sidebar', 'Mở rộng thanh bên')
+    : t('Collapse sidebar', 'Thu gọn thanh bên')
+  useEffect(() => {
+    const media = matchMedia('(max-width: 960px)')
+    const sync = () => {
+      setNarrow(media.matches)
+      setDrawerOpen(false)
+    }
+    media.addEventListener('change', sync)
+    return () => media.removeEventListener('change', sync)
+  }, [])
   useEffect(() => {
     const listener = (e: KeyboardEvent) => {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
@@ -123,52 +200,56 @@ export function Shell({ children }: { children: ReactNode }) {
       ? t('Remote', 'Từ xa')
       : t('Offline', 'Ngoại tuyến')
   return (
-    <div className={'shell ' + (ui.collapsed ? 'collapsed' : '')}>
-      <aside>
-        <Link to="/" className="brand">
-          <Mark />
-          <strong>IoTGuard</strong>
-        </Link>
-        <nav>
-          {sections.map((section) => (
-            <div className="nav-section" key={section.en}>
-              <div className="section-title">{t(section.en, section.vi)}</div>
-              {section.items.map(([path, en, vi, Icon]) => (
-                <NavLink key={path} to={path} end title={t(en, vi)}>
-                  <Icon />
-                  <span>{t(en, vi)}</span>
-                  {path === '/alerts' && !!unresolved && <b>{unresolved}</b>}
-                </NavLink>
-              ))}
-            </div>
-          ))}
-        </nav>
+    <div className={'shell ' + (collapsed ? 'collapsed' : '')}>
+      <aside
+        className="sidebar"
+        onClick={(event) => {
+          if (drawerOpen && (event.target as Element).closest('a, .workspace-switch')) setDrawerOpen(false)
+        }}
+        onKeyDown={(event) => {
+          if (event.key === 'Escape' && drawerOpen) setDrawerOpen(false)
+        }}
+        onBlur={(event) => {
+          if (drawerOpen && !event.currentTarget.contains(event.relatedTarget)) setDrawerOpen(false)
+        }}
+      >
+        <div className="sidebar-head">
+          <Link to="/" className="brand">
+            <Mark />
+            <strong className="sidebar-label">IoTGuard</strong>
+          </Link>
+          <button
+            type="button"
+            className="sidebar-toggle"
+            aria-label={t('Toggle sidebar', toggleLabel)}
+            title={toggleLabel}
+            aria-expanded={!collapsed}
+            aria-controls="sidebar-nav"
+            onClick={() => (narrow ? setDrawerOpen(!drawerOpen) : ui.change({ collapsed: !collapsed }))}
+          >
+            <ChevronLeft aria-hidden />
+          </button>
+        </div>
+        <Navigation unresolved={unresolved} />
         <button
           className="workspace-switch"
+          aria-pressed={demoMode}
           disabled={busy || data.sensor.running}
           title={demoMode ? t('Exit demo', 'Thoát demo') : t('Open demo', 'Mở demo')}
           onClick={toggleDemo}
         >
-          {demoMode ? <FlaskConical /> : <Database />}
-          <span>
+          {demoMode ? <FlaskConical aria-hidden /> : <Database aria-hidden />}
+          <span className="sidebar-label">
             {demoMode ? t('Exit demo', 'Thoát demo') : t('Explore demo', 'Xem demo')}
             <small>
               {demoMode ? t('Temporary session', 'Phiên tạm thời') : t('Sample session', 'Dữ liệu mẫu riêng')}
             </small>
           </span>
-          <ChevronRight />
+          <ChevronRight aria-hidden />
         </button>
       </aside>
       <div className="workspace">
         <header className="topbar">
-          <Button
-            variant="ghost"
-            size="icon"
-            aria-label={t('Toggle sidebar', 'Thu gọn thanh bên')}
-            onClick={() => ui.change({ collapsed: !ui.collapsed })}
-          >
-            <PanelLeft />
-          </Button>
           <div className="crumb">
             <span>{t(group.en, group.vi)}</span>
             <ChevronRight />

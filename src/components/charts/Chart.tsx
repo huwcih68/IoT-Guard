@@ -4,7 +4,7 @@ import * as echarts from 'echarts/core'
 import { GraphChart, LineChart, PieChart, BarChart, HeatmapChart } from 'echarts/charts'
 import { GridComponent, TooltipComponent, VisualMapComponent, LegendComponent } from 'echarts/components'
 import { SVGRenderer } from 'echarts/renderers'
-import { useUI } from '@/stores/ui'
+import { useAppearance } from '@/stores/ui'
 import type { EChartsCoreOption } from 'echarts/core'
 echarts.use([
   GraphChart,
@@ -31,12 +31,37 @@ export function Chart({
 }) {
   const node = useRef<HTMLDivElement>(null),
     chart = useRef<echarts.EChartsType | null>(null),
-    prefs = useUI()
+    prefs = useAppearance()
   useEffect(() => {
     const el = node.current!,
       e = echarts.init(el, undefined, { renderer: 'svg' })
     chart.current = e
-    const observer = new ResizeObserver(() => e.resize())
+    // Scale only the drawing during a fold. Recompute axes once at the final
+    // size, even if the sidebar reverses before its transition finishes.
+    const sidebar = el.closest('.shell')?.querySelector('.sidebar')
+    let fold: Animation | undefined
+    function resize() {
+      if (e.isDisposed()) return
+      const transition = sidebar?.getAnimations().find(
+        (a) => a instanceof CSSTransition && a.transitionProperty === 'width',
+      )
+      if (transition) {
+        if (fold !== transition) {
+          fold = transition
+          transition.finished.then(resize, resize)
+        }
+        return
+      }
+      fold = undefined
+      el.style.removeProperty('--chart-transform')
+      e.resize()
+    }
+    const observer = new ResizeObserver(([entry]) => {
+      if (!fold) resize()
+      if (fold && e.getWidth()) {
+        el.style.setProperty('--chart-transform', `scaleX(${entry.contentRect.width / e.getWidth()})`)
+      }
+    })
     observer.observe(el)
     return () => {
       observer.disconnect()
